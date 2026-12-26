@@ -1,9 +1,6 @@
-This is a minimal implementation of a mini inference engine for running a language model on an esp32s3 16mb flash 8mb psram.
-
-
 # ESP32-S3 LLM Inference
 
-This repo currently generates 64 tokens at 2.4 tok/sec for a 20M param language model directly on an esp32s3 16mb flash 8mb psram using a lightweight C inference engine.
+This repo currently generates 64 tokens at **2.4 tok/sec** for a 20M param language model directly on an **ESP32S3** with 16mb flash and **just 8mb psram** using a lightweight C inference engine.
 
 The implementation uses **4-bit quantized weights** with group-wise FP16 scales. Model weights are stored in flash and accessed through memory mapping, while PSRAM is used for runtime buffers and the KV cache. Inference runs token by token, with tokenization and text generation handled through a Python script over USB serial.
 
@@ -15,31 +12,23 @@ The project inspired by [esp32-ai](https://github.com/slvDev/esp32-ai/tree/main)
 
 First, install and activate [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html). On Windows, use the ESP-IDF PowerShell terminal.
 
-Replace `COM5` with your board's serial port.
-
 ###  Get start with just a few commands
 If you just want to run the model, use the provided `build/` directory and `weights/model.bin`. No compilation is required.
 
-**Flash the firmware**:
-
+**Flash the firmware and  model weights**:
+Replace `COM3` with your board's serial port.
 ```bash
 cd build
 idf.py -p COM3 flash // or flash monitor
-```
-
-**Flash the model weights**:
-
-```bash
 python -m esptool --chip esp32s3 -p COM5 write-flash 0x210000 weights/model.bin
 ```
-
 **Run inference**:
 
 ```bash
 python generate.py
 ```
 
-### 2. Building from source
+### Building from source
 
 Only the following project files are needed to build the firmware:
 
@@ -90,14 +79,11 @@ python export.py
 
 This generates the quantized model binary. Place it at `weights/model.bin`. If using a different model, ensure `MODEL_BYTES` in `main/main.c` matches the binary size.
 
-**Step 3 - Build and Flash the firmware and model weights**
+Follow the **usage** as it is from here
 
 ```bash
 idf.py build
-idf.py -p COM5 flash
-```
-
-```bash
+idf.py -p COM3 flash
 python -m esptool --chip esp32s3 -p COM5 write-flash 0x210000 weights/model.bin
 ```
 **Note:** The model partition begins at `0x210000` in the supplied partition layout. Since we left our offsets empty in partitions.csv, idf.py build defaults it to `0x210000`. You can check it with `idf.py partition-table`. If you change `partitions.csv`, update the flashing address accordingly. Close any serial monitor before running `generate.py`.
