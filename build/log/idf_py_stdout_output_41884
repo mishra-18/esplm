@@ -1,0 +1,30 @@
+Command: ninja all
+[1/9] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\shumi\Documents\esplm\build\bootloader && C:\Espressif\tools\python\v6.0.2\venv\Scripts\python.exe C:/esp/v6.0.2/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/shumi/Documents/esplm/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5260 bytes. 0x2da0 bytes (36%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+C:/Users/shumi/Documents/esplm/main/main.c: In function 'app_main':
+C:/Users/shumi/Documents/esplm/main/main.c:227:13: warning: unused variable 'num_layers' [-Wunused-variable]
+  227 |         int num_layers = m.cfg.num_hidden_layers;
+      |             ^~~~~~~~~~
+C:/Users/shumi/Documents/esplm/main/main.c:226:13: warning: unused variable 'hd' [-Wunused-variable]
+  226 |         int hd = m.cfg.head_dim;
+      |             ^~
+C:/Users/shumi/Documents/esplm/main/main.c:225:13: warning: unused variable 'nh' [-Wunused-variable]
+  225 |         int nh = m.cfg.num_attn_heads;
+      |             ^~
+In file included from C:/Users/shumi/Documents/esplm/main/main.c:16:
+C:/Users/shumi/Documents/esplm/main/llm.h: At top level:
+C:/Users/shumi/Documents/esplm/main/llm.h:542:13: warning: 'print_errors' defined but not used [-Wunused-function]
+  542 | static void print_errors(const char *name, ErrorStats *s) {
+      |             ^~~~~~~~~~~~
+C:/Users/shumi/Documents/esplm/main/llm.h:522:13: warning: 'add_errors' defined but not used [-Wunused-function]
+  522 | static void add_errors(
+      |             ^~~~~~~~~~
+C:/Users/shumi/Documents/esplm/main/llm.h:268:14: warning: 'float16' defined but not used [-Wunused-function]
+  268 | static float float16(const uint16_t *p, int i){
+      |              ^~~~~~~
+[5/9] Linking C static library esp-idf\main\libmain.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
