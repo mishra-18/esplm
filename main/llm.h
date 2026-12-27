@@ -452,6 +452,8 @@ static void rope(float *x, int pos, int n_heads, int hd, float theta) {
     }
 }
 
+extern void dot_qk(const float *q, const float *kcache, int kvdim, int n_tokens, float scale, int head_dim, float *scores);
+
 static void attention(
     const float *q, const float *k, const float *v,
     float *out, float *scores, float *kcache, float *vcache,
@@ -471,16 +473,10 @@ static void attention(
     for (int n = 0; n < nh; n++) {
         int nkv = n / (nh / nkvh);
 
-        // QK dot products
-        for (int token = 0; token <= pos; token++) {
-            float dot = 0.0f;
-            for (int h = 0; h < hd; h++) {
-                dot += q[n * hd + h] *
-                       kcache[token * kvdim + nkv * hd + h];
-            }
-            scores[token] = dot * scale;
-        }
+        const float *qp = q + n*hd;
+        const float *kp = kcache + nkv*hd; 
 
+        dot_qk(q + n*hd, kcache + nkv*hd, kvdim, pos+1, scale, hd, scores);
         // Softmax maximum
         float maxval = scores[0];
         for (int i = 0; i <= pos; i++) {
@@ -500,13 +496,16 @@ static void attention(
         }
 
         // Weighted V accumulation
-        for (int h = 0; h < hd; h++) {
-            float acc = 0.0f;
-            for (int token = 0; token <= pos; token++) {
-                acc += scores[token] *
-                       vcache[token * kvdim + nkv * hd + h];
+        // Initialize output
+        float *out_head = out + n*hd;
+        for (int h = 0; h < hd; h++)
+            out_head[h] = 0.0f;
+        for (int token = 0; token <= pos; token++) {
+            float *v = vcache + token * kvdim + nkv * hd;
+            float score = scores[token];
+            for (int h = 0; h < hd; h++) {
+                out_head[h] += score * v[h];
             }
-            out[n * hd + h] = acc;
         }
     }
 
@@ -597,7 +596,7 @@ static int init_scratch(Scratch *s, const Config *c, int max_tokens){
    int kv_head_dim = c->num_key_value_heads*c->head_dim;
 
    s->x = malloc(embedding_dim*sizeof(float));
-   s->q = malloc(embedding_dim*sizeof(float));
+   s->q = heap_caps_aligned_alloc(16, embedding_dim*sizeof(float), MALLOC_CAP_8BIT);
    s->k = malloc(kv_head_dim*sizeof(float));
    s->v = malloc(kv_head_dim*sizeof(float));
 
@@ -610,8 +609,8 @@ static int init_scratch(Scratch *s, const Config *c, int max_tokens){
   
    size_t cache_size = (size_t) n_layers*max_tokens*kv_head_dim;
    #ifdef ESP_PLATFORM
-        s->kcache = heap_caps_calloc(cache_size, sizeof(float), MALLOC_CAP_SPIRAM);
-        s->vcache = heap_caps_calloc(cache_size, sizeof(float), MALLOC_CAP_SPIRAM);
+        s->kcache = heap_caps_aligned_calloc(16, cache_size, sizeof(float), MALLOC_CAP_SPIRAM);
+        s->vcache = heap_caps_aligned_calloc(16, cache_size, sizeof(float), MALLOC_CAP_SPIRAM);
    #else
         s->kcache = calloc(cache_size, sizeof(float));
         s->vcache = calloc(cache_size, sizeof(float));

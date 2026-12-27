@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "main.c" "dot_int8_s3.S" "float16_to_float32.S"
+    SRCS "main.c" "dot_int8_s3.S" "float16_to_float32.S" "dot_qk.S"
     INCLUDE_DIRS "."
     PRIV_REQUIRES
         esp_partition
