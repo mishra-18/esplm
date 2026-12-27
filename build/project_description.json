@@ -1,7 +1,7 @@
 {
     "version":            "1.3",
     "project_name":       "esplm",
-    "project_version":    "1",
+    "project_version":    "9de08f7-dirty",
     "project_path":       "C:/Users/shumi/Documents/esplm",
     "idf_path":           "C:/esp/v6.0.2/esp-idf",
     "build_dir":          "C:/Users/shumi/Documents/esplm/build",
@@ -730,7 +730,7 @@
             "managed_reqs": [],
             "managed_priv_reqs": [],
             "file": "C:/Users/shumi/Documents/esplm/build/esp-idf/main/libmain.a",
-            "sources": [ "C:/Users/shumi/Documents/esplm/main/main.c", "C:/Users/shumi/Documents/esplm/main/dot_int8_s3.S", "C:/Users/shumi/Documents/esplm/main/float16_to_float32.S" ],
+            "sources": [ "C:/Users/shumi/Documents/esplm/main/main.c", "C:/Users/shumi/Documents/esplm/main/dot_int8_s3.S", "C:/Users/shumi/Documents/esplm/main/float16_to_float32.S", "C:/Users/shumi/Documents/esplm/main/dot_qk.S" ],
             "include_dirs": [ "." ]
         },
         "mbedtls": {
