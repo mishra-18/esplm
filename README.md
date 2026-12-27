@@ -1,6 +1,6 @@
 # ESP32-S3 LLM Inference
 
-This repo currently generates 64 tokens at **2.4 tok/sec** for a 20M param language model directly on an **ESP32S3** with 16mb flash and **just 8mb psram** using a lightweight C inference engine.
+This repo currently generates 64 tokens at **2.5 tok/sec** for a 20M param language model directly on an **ESP32S3** with 16mb flash and **just 8mb psram** using a lightweight C inference engine.
 
 The implementation uses **4-bit quantized weights** with group-wise FP16 scales. Model weights are stored in flash and accessed through memory mapping, while PSRAM is used for runtime buffers and the KV cache. Inference runs token by token, with tokenization and text generation handled through a Python script over USB serial.
 
